@@ -26,3 +26,10 @@ dist-ssr
 *.sw?
 
 package-lock.json
+
+# Env and build artifacts
+.env*
+!.env.example
+*.tsbuildinfo
+out/
+.vercel

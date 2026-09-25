@@ -8,7 +8,7 @@ const VARIANT_STYLES: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
     "bg-accent text-pitch hover:bg-accent-dim active:bg-accent/80 focus-visible:ring-accent font-bold uppercase tracking-[0.1em]",
   secondary:
-    "bg-transparent text-white border border-line hover:border-accent/50 hover:text-accent active:bg-boundary focus-visible:ring-accent/50",
+    "bg-boundary text-white border border-line hover:border-accent/50 hover:text-accent active:bg-line focus-visible:ring-accent/50",
   ghost: "text-muted hover:text-white hover:bg-boundary active:bg-line focus-visible:ring-line",
   danger: "bg-danger text-white hover:bg-danger/80 active:bg-danger/70 focus-visible:ring-danger",
 };

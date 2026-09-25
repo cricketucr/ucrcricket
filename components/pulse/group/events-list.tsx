@@ -154,13 +154,13 @@ export function EventsList({
       </div>
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-slate-950/90 to-transparent transition-opacity ${
+        className={`pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-pitch/90 to-transparent transition-opacity ${
           showTopFade ? "opacity-100" : "opacity-0"
         }`}
       />
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-slate-950/90 to-transparent transition-opacity ${
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-pitch/90 to-transparent transition-opacity ${
           showBottomFade ? "opacity-100" : "opacity-0"
         }`}
       />

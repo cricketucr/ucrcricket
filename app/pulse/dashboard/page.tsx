@@ -14,7 +14,7 @@ type DashboardPageProps = {
 
 export default async function DashboardPage({ searchParams }: DashboardPageProps) {
   const user = await requireUser("/pulse/login");
-  const profile = await requireProfile(user.id);
+  await requireProfile(user.id);
   const memberships = await getUserGroups(user.id);
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const showNotMemberMessage = resolvedSearchParams?.reason === "not-group-member";

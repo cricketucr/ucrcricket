@@ -204,8 +204,6 @@ export async function updateEvent(formData: FormData) {
   const notes = (formData.get("notes") as string | null)?.trim() || null;
   const newEventAtDate = new Date(eventAt);
   const sourceEventAtDate = new Date(sourceEvent.event_at);
-  const newEventAtMs = newEventAtDate.getTime();
-  const sourceEventAtMs = sourceEventAtDate.getTime();
   const startOfUtcDay = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
   const dayShiftMs = startOfUtcDay(newEventAtDate) - startOfUtcDay(sourceEventAtDate);
   const recurrenceSeriesId = recurrence.frequency === "none" ? null : sourceEvent.recurrence_series_id;
