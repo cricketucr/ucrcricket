@@ -77,7 +77,7 @@ export function MemberList({ groupId, currentUserId, isAdmin, showKickControls =
           return (
             <div
               key={member.user_id}
-              className="flex flex-col gap-2 rounded-md border border-slate-800 p-2 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-2 border border-line p-2 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-center gap-2">
                 <p className="text-sm text-white">{profile?.name ?? "Unnamed user"}</p>

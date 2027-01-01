@@ -440,6 +440,59 @@ $$;
 revoke all on function public.set_group_member_role(uuid, uuid, text) from public;
 grant execute on function public.set_group_member_role(uuid, uuid, text) to authenticated;
 
+create or replace function public.review_group_join_request(
+  target_request_id uuid,
+  approve boolean
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  current_user_id uuid := auth.uid();
+  join_request public.group_join_requests%rowtype;
+  added_count integer := 0;
+begin
+  select * into join_request
+  from public.group_join_requests r
+  where r.id = target_request_id
+  for update;
+
+  if join_request.id is null
+    or current_user_id is null
+    or not public.is_group_admin(join_request.group_id, current_user_id) then
+    raise exception 'Admin access required';
+  end if;
+
+  if join_request.status <> 'pending' then
+    raise exception 'Join request is no longer pending';
+  end if;
+
+  update public.group_join_requests
+  set status = case when approve then 'approved' else 'denied' end,
+      reviewed_by = current_user_id,
+      reviewed_at = now()
+  where id = target_request_id;
+
+  if approve then
+    insert into public.group_members (user_id, group_id, role)
+    values (join_request.user_id, join_request.group_id, 'member')
+    on conflict (user_id, group_id) do nothing;
+
+    get diagnostics added_count = row_count;
+
+    if added_count > 0 then
+      insert into public.group_membership_history (group_id, user_id, action, acted_by)
+      values (join_request.group_id, join_request.user_id, 'joined', current_user_id);
+    end if;
+  end if;
+end;
+$$;
+
+revoke all on function public.review_group_join_request(uuid, boolean) from public;
+grant execute on function public.review_group_join_request(uuid, boolean) to authenticated;
+
 alter table public.profiles enable row level security;
 alter table public.groups enable row level security;
 alter table public.group_members enable row level security;
@@ -513,21 +566,8 @@ for select
 to authenticated
 using (public.is_group_member(group_id));
 
+-- Members are only added by the functions above, so nobody can add themselves to a group.
 drop policy if exists "group_members_insert_self" on public.group_members;
-create policy "group_members_insert_self"
-on public.group_members
-for insert
-to authenticated
-with check (
-  user_id = auth.uid()
-  and (
-    role = 'member'
-    or (
-      role = 'admin'
-      and public.is_group_creator(group_id)
-    )
-  )
-);
 
 drop policy if exists "group_members_delete_admin" on public.group_members;
 create policy "group_members_delete_admin"
@@ -591,12 +631,6 @@ with check (
 );
 
 drop policy if exists "group_join_requests_update_admin" on public.group_join_requests;
-create policy "group_join_requests_update_admin"
-on public.group_join_requests
-for update
-to authenticated
-using (public.is_group_admin(group_id))
-with check (public.is_group_admin(group_id));
 
 drop policy if exists "events_select_member" on public.events;
 create policy "events_select_member"

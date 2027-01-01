@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { requestToJoinGroup } from "@pulse/app/actions/group-requests";
-import { TopNav } from "@pulse/components/top-nav";
 import { Button } from "@pulse/components/ui/button";
 import { Card } from "@pulse/components/ui/card";
 import { requireProfile, requireUser } from "@pulse/lib/auth/session";
@@ -15,7 +14,7 @@ type GroupRequestAccessPageProps = {
 
 export default async function GroupRequestAccessPage({ params }: GroupRequestAccessPageProps) {
   const user = await requireUser("/pulse/login");
-  const profile = await requireProfile(user.id);
+  await requireProfile(user.id);
   const { groupId } = await params;
   const membership = await getGroupMembership(groupId, user.id);
 
@@ -44,12 +43,11 @@ export default async function GroupRequestAccessPage({ params }: GroupRequestAcc
 
   return (
     <>
-      <TopNav name={profile.name} showDashboardButton />
       <main className="mx-auto w-full max-w-2xl px-4 py-6">
         <Card className="space-y-4">
           <div className="space-y-2">
             <h1 className="text-2xl font-semibold text-white">Request access</h1>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-muted">
               You are not currently a member of{" "}
               <strong className="text-white">{group.name}</strong>.
             </p>
@@ -57,7 +55,7 @@ export default async function GroupRequestAccessPage({ params }: GroupRequestAcc
 
           {pendingRequest ? (
             <div className="space-y-3">
-              <p className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300">
+              <p className="border border-accent/40 bg-accent/10 px-3 py-2 text-sm text-accent">
                 Request submitted on {new Date(pendingRequest.created_at).toLocaleString()}.
                 An admin will review it soon.
               </p>
@@ -69,7 +67,7 @@ export default async function GroupRequestAccessPage({ params }: GroupRequestAcc
             <form action={requestToJoinGroup} className="space-y-3">
               <input type="hidden" name="groupId" value={groupId} />
               <Button type="submit">Request to join group</Button>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-muted">
                 Admins can accept or deny your request from group settings.
               </p>
             </form>

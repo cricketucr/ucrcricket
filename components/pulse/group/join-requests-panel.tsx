@@ -54,15 +54,15 @@ export function JoinRequestsPanel({ groupId, requests }: JoinRequestsPanelProps)
     <Card className="space-y-3">
       <div>
         <h2 className="text-base font-semibold text-white">Join requests</h2>
-        <p className="text-sm text-slate-400">Review pending requests to access this group.</p>
+        <p className="text-sm text-muted">Review pending requests to access this group.</p>
       </div>
       {optimisticAction.errorMessage ? (
-        <p className="text-sm text-red-400">{optimisticAction.errorMessage}</p>
+        <p className="text-sm text-danger">{optimisticAction.errorMessage}</p>
       ) : null}
 
       <div className="space-y-2">
         {optimisticRequests.length === 0 ? (
-          <p className="text-sm text-slate-500">No pending requests.</p>
+          <p className="text-sm text-muted">No pending requests.</p>
         ) : null}
         {optimisticRequests.map((request) => {
           const profile = Array.isArray(request.profiles)
@@ -72,11 +72,11 @@ export function JoinRequestsPanel({ groupId, requests }: JoinRequestsPanelProps)
           return (
             <div
               key={request.id}
-              className="flex flex-col gap-3 rounded-md border border-slate-800 p-3 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 border border-line p-3 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="space-y-1">
                 <p className="text-sm text-white">{profile?.name ?? "Unnamed user"}</p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-muted">
                   Requested {new Date(request.created_at).toLocaleString()}
                 </p>
               </div>

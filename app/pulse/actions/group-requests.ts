@@ -51,8 +51,10 @@ export async function requestToJoinGroup(formData: FormData) {
       status: "pending",
     });
 
-    if (error) {
-      throw new Error(error.message);
+    // 23505: a second click already created the pending request.
+    if (error && error.code !== "23505") {
+      console.error("group_join_requests insert failed", error);
+      throw new Error("Could not send your join request. Please try again.");
     }
   }
 
@@ -62,7 +64,7 @@ export async function requestToJoinGroup(formData: FormData) {
   redirect("/pulse/dashboard?reason=join-request-submitted");
 }
 
-export async function approveJoinRequest(formData: FormData) {
+async function reviewJoinRequest(formData: FormData, approve: boolean) {
   const user = await requireUser();
   const groupId = getRequiredField(formData, "groupId");
   const requestId = getRequiredField(formData, "requestId");
@@ -70,39 +72,14 @@ export async function approveJoinRequest(formData: FormData) {
   await requireGroupAdmin(groupId, user.id);
 
   const supabase = await createClient();
-  const nowIso = new Date().toISOString();
-  const { data: request, error: requestError } = await supabase
-    .from("group_join_requests")
-    .update({
-      status: "approved",
-      reviewed_by: user.id,
-      reviewed_at: nowIso,
-    })
-    .eq("id", requestId)
-    .eq("group_id", groupId)
-    .eq("status", "pending")
-    .select("user_id")
-    .maybeSingle<{ user_id: string }>();
+  const { error } = await supabase.rpc("review_group_join_request", {
+    target_request_id: requestId,
+    approve,
+  });
 
-  if (requestError) {
-    throw new Error(requestError.message);
-  }
-
-  if (!request) {
-    throw new Error("Join request is no longer pending.");
-  }
-
-  const { error: memberError } = await supabase.from("group_members").upsert(
-    {
-      group_id: groupId,
-      user_id: request.user_id,
-      role: "member",
-    },
-    { onConflict: "group_id,user_id" },
-  );
-
-  if (memberError) {
-    throw new Error(memberError.message);
+  if (error) {
+    console.error("review_group_join_request failed", error);
+    throw new Error("Could not update this join request. Refresh the page and try again.");
   }
 
   revalidatePath(`/pulse/groups/${groupId}`);
@@ -110,28 +87,10 @@ export async function approveJoinRequest(formData: FormData) {
   revalidatePath("/pulse/dashboard");
 }
 
+export async function approveJoinRequest(formData: FormData) {
+  await reviewJoinRequest(formData, true);
+}
+
 export async function denyJoinRequest(formData: FormData) {
-  const user = await requireUser();
-  const groupId = getRequiredField(formData, "groupId");
-  const requestId = getRequiredField(formData, "requestId");
-
-  await requireGroupAdmin(groupId, user.id);
-
-  const supabase = await createClient();
-  const { error } = await supabase
-    .from("group_join_requests")
-    .update({
-      status: "denied",
-      reviewed_by: user.id,
-      reviewed_at: new Date().toISOString(),
-    })
-    .eq("id", requestId)
-    .eq("group_id", groupId)
-    .eq("status", "pending");
-
-  if (error) {
-    throw new Error(error.message);
-  }
-
-  revalidatePath(`/pulse/groups/${groupId}/settings`);
+  await reviewJoinRequest(formData, false);
 }
