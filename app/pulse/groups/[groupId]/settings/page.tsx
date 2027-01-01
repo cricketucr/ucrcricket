@@ -14,7 +14,7 @@ type GroupSettingsPageProps = {
 
 export default async function GroupSettingsPage({ params }: GroupSettingsPageProps) {
   const user = await requireUser("/pulse/login");
-  const profile = await requireProfile(user.id);
+  await requireProfile(user.id);
   const { groupId } = await params;
 
   const membership = await getGroupMembership(groupId, user.id);
@@ -31,12 +31,12 @@ export default async function GroupSettingsPage({ params }: GroupSettingsPagePro
         <section className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold text-white">Manage Group</h1>
-            <p className="text-sm text-slate-400">{groupData.group.name}</p>
+            <p className="text-sm text-muted">{groupData.group.name}</p>
           </div>
         </section>
 
         <Card>
-          <p className="text-sm text-slate-400">Group settings let admins manage invite links and member access.</p>
+          <p className="text-sm text-muted">Group settings let admins manage invite links and member access.</p>
         </Card>
 
         <section className="grid gap-3 lg:grid-cols-2">

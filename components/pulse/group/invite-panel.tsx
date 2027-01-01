@@ -66,21 +66,21 @@ export function InvitePanel({ groupId, isAdmin, invites }: InvitePanelProps) {
     <Card className="space-y-3">
       <div>
         <h2 className="text-base font-semibold text-white">Invite links</h2>
-        <p className="text-sm text-slate-400">Share links so teammates can join this group.</p>
+        <p className="text-sm text-muted">Share links so teammates can join this group.</p>
       </div>
 
       {isAdmin ? (
         <form action={onCreateInvite} className="flex flex-col gap-2 sm:flex-row sm:items-end">
           <input type="hidden" name="groupId" value={groupId} />
           <div className="w-full sm:max-w-32">
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-400" htmlFor="expiresInOption">
+            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-muted" htmlFor="expiresInOption">
               Expires in
             </label>
             <select
               id="expiresInOption"
               name="expiresInOption"
               defaultValue="7d"
-              className="h-10 w-full rounded-md border border-slate-700 bg-slate-800 px-3 text-sm text-white outline-none focus:border-slate-600 focus:ring-2 focus:ring-slate-700"
+              className="h-10 w-full border border-line bg-boundary px-3 text-sm text-white outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/30"
             >
               <option value="1d">1 day</option>
               <option value="3d">3 days</option>
@@ -99,7 +99,7 @@ export function InvitePanel({ groupId, isAdmin, invites }: InvitePanelProps) {
 
       <div className="space-y-2">
         {optimisticInvites.length === 0 ? (
-          <p className="text-sm text-slate-500">No active invites.</p>
+          <p className="text-sm text-muted">No active invites.</p>
         ) : null}
         {optimisticInvites.map((invite) => {
           const inviteUrl = appUrl
@@ -107,18 +107,18 @@ export function InvitePanel({ groupId, isAdmin, invites }: InvitePanelProps) {
             : `/pulse/invite/${invite.token}`;
 
           return (
-            <div key={invite.id} className="space-y-2 rounded-md border border-slate-800 p-3 text-sm">
-              <div className="flex items-stretch rounded-md border border-slate-700 bg-slate-800 text-slate-300">
+            <div key={invite.id} className="space-y-2 border border-line p-3 text-sm">
+              <div className="flex items-stretch border border-line bg-boundary text-white/80">
                 <p className="min-w-0 flex-1 break-all px-3 py-2">{inviteUrl}</p>
-                <div className="border-l border-slate-700" />
+                <div className="border-l border-line" />
                 <button
                   type="button"
                   onClick={() => copyInviteLink(invite.id, inviteUrl)}
-                  className="cursor-pointer px-3 transition hover:bg-slate-700"
+                  className="cursor-pointer px-3 transition hover:bg-line"
                   title="Copy invite link"
                   aria-label="Copy invite link"
                 >
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-muted" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                   </svg>
@@ -126,7 +126,7 @@ export function InvitePanel({ groupId, isAdmin, invites }: InvitePanelProps) {
               </div>
               {copiedInviteId === invite.id ? <p className="text-xs text-emerald-400">Copied to clipboard</p> : null}
               <div className="flex items-center justify-between gap-3">
-                <p className="text-slate-500">
+                <p className="text-muted">
                   {invite.expires_at ? `Expires ${new Date(invite.expires_at).toLocaleString()}` : "Never expires"}
                 </p>
                 {isAdmin ? (

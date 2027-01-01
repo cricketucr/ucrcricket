@@ -31,7 +31,7 @@ export function DeleteGroupForm({ groupId }: DeleteGroupFormProps) {
   return (
     <form action={handleSubmit} className="space-y-3">
       <input type="hidden" name="groupId" value={groupId} />
-      <label className="block text-sm font-medium text-slate-300" htmlFor="delete-confirm">
+      <label className="block text-sm font-medium text-white/80" htmlFor="delete-confirm">
         Type <span className="font-mono text-white">DELETE</span> to confirm
       </label>
       <Input id="delete-confirm" name="confirm" autoComplete="off" placeholder="DELETE" disabled={isPending} />

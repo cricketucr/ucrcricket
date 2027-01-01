@@ -21,7 +21,7 @@ export function NewGroupModal() {
     <Modal title="New group" triggerLabel="New Group">
       <form action={createGroup} className="space-y-3">
         <div>
-          <label htmlFor="new-group-name" className="mb-1 block text-sm font-medium text-slate-300">
+          <label htmlFor="new-group-name" className="mb-1 block text-sm font-medium text-white/80">
             Group name
           </label>
           <Input

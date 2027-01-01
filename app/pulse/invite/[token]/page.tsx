@@ -47,10 +47,10 @@ export default async function InvitePage({ params }: InvitePageProps) {
         {isExpired ? (
           <>
             <h1 className="text-xl font-semibold text-white">Invite not available</h1>
-            <p className="text-sm text-slate-400">This invite link is invalid or has expired.</p>
+            <p className="text-sm text-muted">This invite link is invalid or has expired.</p>
             <Link
               href="/pulse/dashboard"
-              className="block rounded-md transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="block transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Button type="button" className="w-full" variant="secondary">Go to dashboard</Button>
             </Link>
@@ -58,7 +58,7 @@ export default async function InvitePage({ params }: InvitePageProps) {
         ) : (
           <>
             <h1 className="text-xl font-semibold text-white">Join group</h1>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-muted">
               You are invited to join <strong className="text-white">{invite.group_name}</strong>.
             </p>
             <form action={joinGroupFromInvite}>

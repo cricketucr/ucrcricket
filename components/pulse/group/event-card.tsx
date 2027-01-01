@@ -150,7 +150,7 @@ export function EventCard({
               <input type="hidden" name="eventId" value={event.id} />
               {event.recurrence_series_id ? (
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-300" htmlFor={`delete-scope-${event.id}`}>
+                  <label className="mb-1 block text-sm font-medium text-white/80" htmlFor={`delete-scope-${event.id}`}>
                     Delete scope
                   </label>
                   <select
